@@ -141,8 +141,9 @@ fun ReportaCiudadNavHost() {
             val estado by vm.estado.collectAsStateWithLifecycle()
             LaunchedEffect(Unit) { vm.actualizarEstados() }
             InicioScreen(
-                reportes = estado.reportes,
-                cargando = estado.cargando,
+                estado = estado,
+                onFiltrar = vm::filtrar,
+                onCargarMas = vm::cargarMas,
                 onAbrirReporte = { id -> navController.navigate(Ruta.detalle(id)) },
                 onReportar = { navController.navigate(Ruta.FLUJO_REPORTAR) },
                 onCerrarSesion = cerrarSesion

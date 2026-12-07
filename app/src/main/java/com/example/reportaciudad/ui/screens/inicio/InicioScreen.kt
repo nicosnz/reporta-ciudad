@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
@@ -24,6 +25,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
@@ -39,32 +45,52 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.example.reportaciudad.data.model.EstadoEnvio
+import com.example.reportaciudad.data.model.FiltroReportes
 import com.example.reportaciudad.data.model.Reporte
 import com.example.reportaciudad.ui.screens.componentes.BarraEstado
+import com.example.reportaciudad.ui.screens.componentes.BotonFiltro
 import com.example.reportaciudad.ui.screens.componentes.BotonSalir
+import com.example.reportaciudad.ui.screens.componentes.CargarMasAlFinal
+import com.example.reportaciudad.ui.screens.componentes.ChipsFiltro
+import com.example.reportaciudad.ui.screens.componentes.HojaFiltro
 import com.example.reportaciudad.ui.screens.componentes.IconoCamara
 import com.example.reportaciudad.ui.screens.componentes.IconoChevron
+import com.example.reportaciudad.ui.screens.componentes.PieDePaginacion
 import com.example.reportaciudad.ui.screens.componentes.colores
 import com.example.reportaciudad.ui.theme.Neutro200
 import com.example.reportaciudad.ui.theme.Neutro300
 import com.example.reportaciudad.ui.theme.Neutro700
 import com.example.reportaciudad.ui.theme.Superficie
 import com.example.reportaciudad.ui.theme.UrbanoOscuro
+import com.example.reportaciudad.viewmodel.ReportesUiState
+import kotlinx.coroutines.launch
 
 @Composable
 fun InicioScreen(
-    reportes: List<Reporte>,
-    cargando: Boolean = false,
+    estado: ReportesUiState,
+    onFiltrar: (FiltroReportes) -> Unit = {},
+    onCargarMas: () -> Unit = {},
     onAbrirReporte: (Long) -> Unit = {},
     onReportar: () -> Unit = {},
     onCerrarSesion: () -> Unit = {}
 ) {
+    val lista = rememberLazyListState()
+    val alcance = rememberCoroutineScope()
+    var mostrarFiltro by rememberSaveable { mutableStateOf(false) }
+    val filtrar: (FiltroReportes) -> Unit = { filtro ->
+        onFiltrar(filtro)
+        alcance.launch { lista.scrollToItem(0) }
+    }
+
+    CargarMasAlFinal(lista = lista, hayMas = estado.hayMas, onCargarMas = onCargarMas)
+
     Column(
         modifier = Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
     ) {
         LazyColumn(
+            state = lista,
             modifier = Modifier
                 .weight(1f)
                 .statusBarsPadding(),
@@ -88,13 +114,25 @@ fun InicioScreen(
                         color = MaterialTheme.colorScheme.onBackground,
                         modifier = Modifier.weight(1f)
                     )
-                    BotonSalir(onClick = onCerrarSesion)
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        if (estado.reportes.isNotEmpty()) {
+                            BotonFiltro(cantidad = estado.filtro.cantidad, onClick = { mostrarFiltro = true })
+                        }
+                        BotonSalir(onClick = onCerrarSesion)
+                    }
                 }
             }
-            if (reportes.isEmpty() && !cargando) {
+            if (estado.filtro.activo) {
+                item { ChipsFiltro(filtro = estado.filtro, onCambiar = filtrar) }
+            }
+            if (estado.visibles.isEmpty() && !estado.cargando) {
                 item {
                     Text(
-                        text = "Todavía no hiciste ningún reporte.\nToca Reportar para enviar el primero.",
+                        text = if (estado.reportes.isNotEmpty()) "Ninguno de tus reportes coincide con los filtros."
+                        else "Todavía no hiciste ningún reporte.\nToca Reportar para enviar el primero.",
                         style = MaterialTheme.typography.bodyLarge,
                         color = Neutro700,
                         textAlign = TextAlign.Center,
@@ -105,14 +143,27 @@ fun InicioScreen(
                 }
             }
             else{
-                items(reportes, key = { it.id }) { reporte ->
+                items(estado.visibles, key = { it.id }) { reporte ->
                     FilaReporte(reporte = reporte, onClick = { onAbrirReporte(reporte.id) })
+                }
+                if (estado.hayMas) {
+                    item { PieDePaginacion(mostrados = estado.visibles.size, total = estado.filtrados.size) }
                 }
             }
 
         }
 
         BarraInferior(onReportar = onReportar)
+    }
+
+    if (mostrarFiltro) {
+        HojaFiltro(
+            filtroAplicado = estado.filtro,
+            conEstados = true,
+            coincidencias = estado::coincidencias,
+            onAplicar = filtrar,
+            onCerrar = { mostrarFiltro = false }
+        )
     }
 }
 
