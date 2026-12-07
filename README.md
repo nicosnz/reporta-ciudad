@@ -37,7 +37,18 @@
     <td align="center"><img src="docs/capturas/01-bienvenida.png" width="200" alt="Pantalla de bienvenida"><br><sub><b>Bienvenida</b></sub></td>
     <td align="center"><img src="docs/capturas/02-login.png" width="200" alt="Inicio de sesión"><br><sub><b>Login</b></sub></td>
     <td align="center"><img src="docs/capturas/03-mis-reportes.png" width="200" alt="Lista de mis reportes"><br><sub><b>Mis reportes</b></sub></td>
-    <td align="center"><img src="docs/capturas/04-detalle.png" width="200" alt="Detalle de un reporte"><br><sub><b>Detalle del reporte</b></sub></td>
+    <td align="center"><img src="docs/capturas/06-detalle.png" width="200" alt="Detalle de un reporte resuelto, con fotos de antes y después"><br><sub><b>Detalle del reporte</b></sub></td>
+  </tr>
+</table>
+
+### Filtros
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/capturas/04-filtro.png" width="200" alt="Hoja para filtrar por estado y tipo"><br><sub><b>Filtrar por estado y tipo</b></sub></td>
+    <td align="center"><img src="docs/capturas/05-mis-reportes-filtrados.png" width="200" alt="Mis reportes con filtros activos"><br><sub><b>Filtros activos</b></sub></td>
+    <td align="center"><img src="docs/capturas/13-admin-filtro.png" width="200" alt="Hoja para filtrar por tipo en el panel del administrador"><br><sub><b>Filtro del administrador</b></sub></td>
+    <td align="center"><img src="docs/capturas/14-admin-filtrado.png" width="200" alt="Bandeja de cerrados filtrada por tipo"><br><sub><b>Bandeja filtrada</b></sub></td>
   </tr>
 </table>
 
@@ -45,12 +56,11 @@
 
 <table>
   <tr>
-    <td align="center"><img src="docs/capturas/05-reportar-tipo.png" width="160" alt="Paso 1: tipo de reporte"><br><sub><b>1 · ¿Qué está pasando?</b></sub></td>
-    <td align="center"><img src="docs/capturas/06-reportar-problema.png" width="160" alt="Paso 2: tipo de problema"><br><sub><b>2 · Tipo de problema</b></sub></td>
-    <td align="center"><img src="docs/capturas/07-reportar-fotografia.png" width="160" alt="Paso 3: fotografía"><br><sub><b>3 · Fotografía</b></sub></td>
-    <td align="center"><img src="docs/capturas/08-reportar-localizacion.png" width="160" alt="Paso 4: localización"><br><sub><b>4 · Localización</b></sub></td>
-    <td align="center"><img src="docs/capturas/09-reportar-resumen.png" width="160" alt="Paso 5: resumen"><br><sub><b>5 · Resumen</b></sub></td>
-    <td align="center"><img src="docs/capturas/10-reporte-enviado.png" width="160" alt="Reporte enviado"><br><sub><b>¡Reporte enviado!</b></sub></td>
+    <td align="center"><img src="docs/capturas/07-reportar-tipo.png" width="160" alt="Paso 1: tipo de reporte"><br><sub><b>1 · ¿Qué está pasando?</b></sub></td>
+    <td align="center"><img src="docs/capturas/08-reportar-problema.png" width="160" alt="Paso 2: tipo de problema"><br><sub><b>2 · Tipo de problema</b></sub></td>
+    <td align="center"><img src="docs/capturas/09-reportar-fotografia.png" width="160" alt="Paso 3: fotografía"><br><sub><b>3 · Fotografía</b></sub></td>
+    <td align="center"><img src="docs/capturas/10-reportar-localizacion.png" width="160" alt="Paso 4: localización"><br><sub><b>4 · Localización</b></sub></td>
+    <td align="center"><img src="docs/capturas/11-reportar-resumen.png" width="160" alt="Paso 5: resumen"><br><sub><b>5 · Resumen</b></sub></td>
   </tr>
 </table>
 
@@ -58,9 +68,9 @@
 
 <table>
   <tr>
-    <td align="center"><img src="docs/capturas/11-admin-panel.png" width="200" alt="Panel del administrador"><br><sub><b>Panel de reportes</b></sub></td>
-    <td align="center"><img src="docs/capturas/12-admin-detalle.png" width="200" alt="Detalle del reporte para el administrador"><br><sub><b>Gestionar un reporte</b></sub></td>
-    <td align="center"><img src="docs/capturas/13-admin-foto-arreglo.png" width="200" alt="Foto del arreglo"><br><sub><b>Foto del arreglo</b></sub></td>
+    <td align="center"><img src="docs/capturas/12-admin-panel.png" width="200" alt="Panel del administrador"><br><sub><b>Panel de reportes</b></sub></td>
+    <td align="center"><img src="docs/capturas/15-admin-detalle.png" width="200" alt="Detalle del reporte para el administrador"><br><sub><b>Gestionar un reporte</b></sub></td>
+    <td align="center"><img src="docs/capturas/16-admin-foto-arreglo.png" width="200" alt="Foto del arreglo"><br><sub><b>Foto del arreglo</b></sub></td>
   </tr>
 </table>
 
@@ -72,14 +82,15 @@
 |:---:|---|---|
 | 🏛️ | **Bienvenida** | Presenta la app con su logo y el lema, y aclara que es una app independiente. |
 | 🔑 | **Login** | Usuario y contraseña. Según el rol lleva a **Mis reportes** (vecino) o al **panel del administrador**. La sesión queda guardada. |
-| 📋 | **Mis reportes** | Lista de reportes con categoría y antigüedad ("recién", "hace 3 h", "hace 17 días"), con un color por familia: 🟢 urbano, 🟠 ambiental. |
+| 📋 | **Mis reportes** | Lista de reportes con categoría y antigüedad ("recién", "hace 3 h", "hace 17 días"), con un color por familia: 🟢 urbano, 🟠 ambiental, 🔴 emergencia. Carga de 10 en 10 al llegar al final. |
+| 🔎 | **Filtros** | Hoja para filtrar por **tipo** (incendio, humo, bache, alumbrado, basura, fuga de agua) y, en Mis reportes, también por **estado**. Se pueden elegir varios; el botón dice cuántos reportes coinciden y los filtros activos quedan como chips que se quitan con un toque. |
 | 🔍 | **Detalle** | Categoría, título, fecha y hora de envío, **estado** del reporte (con el motivo si se rechazó), foto (o **antes / después** si se resolvió) y un **minimapa** del lugar. Mientras está en *Recibido*, el vecino puede **cancelarlo**; si todavía no se envió, puede **eliminarlo**. |
 | 🚨 | **Paso 1 · Tipo** | Elegir entre **emergencia en curso** o **reporte de rutina**. |
 | 🗂️ | **Paso 2 · Categoría** | Emergencias: incendio o humo. Rutina: basura, bache, alumbrado o fuga de agua. |
 | 📷 | **Paso 3 · Fotografía** | Cámara dentro de la app (CameraX): visor con guías, destello, *Repetir* o *Usar foto*. |
 | 📍 | **Paso 4 · Localización** | Toma la ubicación **GPS** del teléfono y la muestra en un mapa de OpenStreetMap. |
 | ✅ | **Paso 5 · Resumen** | Revisa categoría, foto y mapa antes de enviar; confirma con el modal **¡Reporte enviado!** |
-| 🗃️ | **Panel del administrador** | Reportes de todos los vecinos en tres bandejas: **Pendientes**, **En curso** y **Cerrados**. |
+| 🗃️ | **Panel del administrador** | Reportes de todos los vecinos en tres bandejas: **Pendientes**, **En curso** y **Cerrados**, con filtro por tipo y carga de 10 en 10. |
 | 🛠️ | **Gestionar un reporte** | El administrador lo pasa a *En revisión* y a *Asignado*, o lo **rechaza** eligiendo un motivo. |
 | 📸 | **Foto del arreglo** | Foto con la cámara o de la galería; al confirmarla, el reporte pasa a **Resuelto**. |
 
@@ -225,6 +236,15 @@ La app busca al usuario en el recurso `usuarios` de MockAPI (`GET /usuarios?usua
 
 `rol` es `VECINO` o `ADMIN`. ⚠️ Es un login **solo para la demo**: MockAPI es público y las contraseñas quedan en texto plano. No uses contraseñas reales.
 
+### Filtros y paginación
+
+MockAPI solo filtra un campo con un valor exacto, así que no puede responder "baches **o** basura en la bandeja de pendientes". Por eso los filtros y la paginación se hacen **en el teléfono**:
+
+- `TipoReporte` une `TipoEmergencia` y `TipoProblema` en un solo tipo para filtrar.
+- `FiltroReportes` guarda los tipos y estados elegidos y decide si un reporte coincide (`admite`).
+- Los ViewModels (`ReportesViewModel`, `AdminPanelViewModel`) filtran la lista completa y muestran las primeras `páginas × 10`. `CargarMasAlFinal` pide la página siguiente cuando faltan 3 elementos para el final de la lista.
+- Cambiar el filtro o la bandeja vuelve a la primera página y sube la lista al inicio.
+
 ---
 
 ## 🛠️ Tecnologías
@@ -264,7 +284,7 @@ app/src/main/java/com/example/reportaciudad/
 ├── ReportaCiudadApp.kt                # Application: crea el AppContainer
 ├── AppContainer.kt                    # Inyección de dependencias manual
 ├── data/
-│   ├── model/                         # Reporte, EstadoReporte, ReporteFormulario, TipoProblema, TipoEmergencia, Ubicacion, Sesion
+│   ├── model/                         # Reporte, EstadoReporte, ReporteFormulario, TipoProblema, TipoEmergencia, TipoReporte, FiltroReportes, Ubicacion, Sesion
 │   ├── local/
 │   │   ├── db/                        # Room: ReporteEntity, ReporteDao, ReportaCiudadDatabase
 │   │   ├── ReporteMapper.kt           # ReporteEntity → Reporte
@@ -291,7 +311,7 @@ app/src/main/java/com/example/reportaciudad/
     │   ├── bienvenida/
     │   ├── login/
     │   ├── admin/                     # Panel, detalle y foto del arreglo del administrador
-    │   ├── componentes/               # Iconos, botones, cámara, mapa y fotos compartidos
+    │   ├── componentes/               # Iconos, botones, cámara, mapa, fotos, filtros y paginación compartidos
     │   ├── inicio/                    # Mis reportes
     │   ├── detalle/
     │   └── reportar/
@@ -362,7 +382,19 @@ La URL del servidor está en `app/build.gradle.kts` (`API_BASE_URL`).
 ./gradlew bundleRelease    # genera app/build/outputs/bundle/release/app-release.aab
 ```
 
-Sin `keystore.properties`, la versión de release se genera sin firmar y la de debug funciona igual. El ícono de 512 × 512 para la ficha de Play está en `docs/play/icono-512.png`.
+Sin `keystore.properties`, la versión de release se genera sin firmar y la de debug funciona igual.
+
+### Ficha de Play Store
+
+| Qué | Dónde |
+|---|---|
+| Nombre y descripciones | [`docs/play/ficha.md`](docs/play/ficha.md) |
+| Ícono 512 × 512 | `docs/play/icono-512.png` |
+| Gráfico de funciones 1024 × 500 | `docs/play/grafico-1024x500.png` |
+| Capturas (1080 × 2160) | `docs/capturas/` |
+| Política de privacidad | [nicosnz.github.io/reporta-ciudad/privacidad.html](https://nicosnz.github.io/reporta-ciudad/privacidad.html) (`docs/privacidad.html`, publicada con GitHub Pages) |
+
+Play rechaza capturas más alargadas que 2:1. Para sacarlas en el emulador: `adb shell wm size 1080x2160`, y al terminar `adb shell wm size reset`.
 
 ### Probar la cámara y el GPS en el emulador
 
@@ -383,7 +415,7 @@ La app guarda los reportes en el teléfono con **Room** y los envía a un servid
 - Los reportes sin enviar se reintentan **al abrir la app**, todavía no en segundo plano.
 - **Mis reportes muestra los reportes de este teléfono**, no los del usuario: los reportes no guardan quién los envió. Si dos vecinos usan el mismo celular ven los mismos reportes, y en un celular nuevo la lista empieza vacía. Cerrar sesión no borra la lista (se perderían los que no se enviaron).
 - El **rol de administrador lo controla solo la app**: MockAPI acepta cambios de cualquiera que conozca la URL.
-- El **panel del administrador necesita conexión**: no guarda los reportes en el teléfono.
+- El **panel del administrador necesita conexión**: no guarda los reportes en el teléfono, y descarga todos los reportes cada vez para filtrarlos y paginarlos en el teléfono.
 - La ubicación es la **posición actual del teléfono**; el lugar se guarda como coordenadas, todavía sin nombre de calle.
 - Los mapas usan los servidores comunitarios de OpenStreetMap: adecuados para pruebas y demos, no para muchos usuarios.
 
@@ -415,6 +447,8 @@ La app guarda los reportes en el teléfono con **Room** y los envía a un servid
 - [x] Detalle con motivo de rechazo, fotos antes / después y minimapa
 - [x] Panel del administrador: listar, revisar, asignar, resolver y rechazar reportes
 - [x] El vecino puede cancelar un reporte mientras está en Recibido
+- [x] Filtros por tipo y estado, y paginación de 10 en 10 (vecino y administrador)
+- [x] Logo propio, versión firmada con R8 y política de privacidad para Play Store
 - [ ] Guardar en cada reporte quién lo envió
 
 **Próximas etapas**
