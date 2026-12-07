@@ -352,6 +352,18 @@ Desde la terminal:
 
 La URL del servidor está en `app/build.gradle.kts` (`API_BASE_URL`).
 
+### Versión firmada para Play Store
+
+1. Crea la clave de subida **fuera del repositorio**: en Android Studio, *Build → Generate Signed App Bundle or APK → Android App Bundle → Create new…*. Guarda el `.jks` y sus contraseñas también en un lugar seguro: sin ellos no se pueden publicar actualizaciones.
+2. Copia `keystore.properties.ejemplo` como `keystore.properties` en la raíz del proyecto y completa la ruta, el alias y las contraseñas. Git lo ignora.
+3. Genera el bundle firmado:
+
+```bash
+./gradlew bundleRelease    # genera app/build/outputs/bundle/release/app-release.aab
+```
+
+Sin `keystore.properties`, la versión de release se genera sin firmar y la de debug funciona igual. El ícono de 512 × 512 para la ficha de Play está en `docs/play/icono-512.png`.
+
 ### Probar la cámara y el GPS en el emulador
 
 - **Cámara**: en el *Device Manager*, configura la cámara trasera como **VirtualScene** o **Webcam**.
