@@ -12,7 +12,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.reportaciudad"
+        applicationId = "bo.reportaciudad.app"
         minSdk = 24
         targetSdk = 37
         versionCode = 1
