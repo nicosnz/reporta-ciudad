@@ -70,7 +70,7 @@
 
 | | Pantalla | Qué hace |
 |:---:|---|---|
-| 🏛️ | **Bienvenida** | Presenta la app con su logo y el lema. |
+| 🏛️ | **Bienvenida** | Presenta la app con su logo y el lema, y aclara que es una app independiente. |
 | 🔑 | **Login** | Usuario y contraseña. Según el rol lleva a **Mis reportes** (vecino) o al **panel del administrador**. La sesión queda guardada. |
 | 📋 | **Mis reportes** | Lista de reportes con categoría y antigüedad ("recién", "hace 3 h", "hace 17 días"), con un color por familia: 🟢 urbano, 🟠 ambiental. |
 | 🔍 | **Detalle** | Categoría, título, fecha y hora de envío, **estado** del reporte (con el motivo si se rechazó), foto (o **antes / después** si se resolvió) y un **minimapa** del lugar. Mientras está en *Recibido*, el vecino puede **cancelarlo**; si todavía no se envió, puede **eliminarlo**. |
