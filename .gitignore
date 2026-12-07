@@ -29,3 +29,6 @@ docs/figma/
 keystore.properties
 *.jks
 *.keystore
+
+# APK y AAB firmados generados desde Android Studio
+app/release/
