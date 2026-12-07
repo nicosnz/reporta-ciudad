@@ -39,14 +39,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.example.reportaciudad.data.model.EstadoEnvio
-import com.example.reportaciudad.data.model.Familia
 import com.example.reportaciudad.data.model.Reporte
 import com.example.reportaciudad.ui.screens.componentes.BarraEstado
 import com.example.reportaciudad.ui.screens.componentes.BotonSalir
 import com.example.reportaciudad.ui.screens.componentes.IconoCamara
 import com.example.reportaciudad.ui.screens.componentes.IconoChevron
-import com.example.reportaciudad.ui.theme.Emergencia
-import com.example.reportaciudad.ui.theme.AmbientalOscuro
+import com.example.reportaciudad.ui.screens.componentes.colores
 import com.example.reportaciudad.ui.theme.Neutro200
 import com.example.reportaciudad.ui.theme.Neutro300
 import com.example.reportaciudad.ui.theme.Neutro700
@@ -133,11 +131,7 @@ private fun FilaReporte(reporte: Reporte, onClick: () -> Unit) {
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             MiniaturaReporte(
-                colorAro = when (reporte.familia) {
-                    Familia.URBANO -> UrbanoOscuro
-                    Familia.AMBIENTAL -> AmbientalOscuro
-                    Familia.EMERGENCIA -> Emergencia
-                }
+                colorAro = reporte.familia.colores.lleno
             )
             Column(
                 modifier = Modifier.weight(1f),
