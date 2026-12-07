@@ -184,7 +184,7 @@ private fun AvisoCancelacion(error: ErrorCancelacion) {
         text = when (error) {
             ErrorCancelacion.SIN_CONEXION -> "No se pudo cancelar el reporte. Revisa tu conexión e intenta de nuevo."
             ErrorCancelacion.YA_EN_REVISION ->
-                "Ya no se puede cancelar: la municipalidad empezó a revisar tu reporte."
+                "Ya no se puede cancelar: el equipo de revisión empezó a revisar tu reporte."
         },
         style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 19.sp),
         color = Emergencia,
@@ -205,12 +205,12 @@ private fun DialogoCancelacion(
     val titulo = if (reporte.enviado) "¿Cancelar este reporte?" else "¿Eliminar este reporte?"
     val texto = when {
         !reporte.enviado ->
-            "Todavía no llegó a la municipalidad. Se borra de tu teléfono y no se va a enviar."
+            "Todavía no se envió. Se borra de tu teléfono y no se va a enviar."
         reporte.emergencia != null ->
             "Hazlo solo si fue una falsa alarma o el problema ya no está. " +
                 "No van a mandar a nadie y no se puede deshacer."
         else ->
-            "La municipalidad todavía no lo revisó. Si lo cancelas, no lo van a atender y no se puede deshacer."
+            "Todavía nadie lo revisó. Si lo cancelas, no lo van a atender y no se puede deshacer."
     }
 
     AlertDialog(
@@ -306,7 +306,7 @@ private fun TarjetaSinEnviar() {
             color = Neutro900
         )
         Text(
-            text = "Todavía no llegó a la municipalidad. Lo enviamos cuando vuelva la señal.",
+            text = "Todavía no se envió. Lo enviamos cuando vuelva la señal.",
             style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 21.sp),
             color = MaterialTheme.colorScheme.onBackground
         )

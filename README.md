@@ -196,7 +196,7 @@ El administrador cambia `estado` desde su panel, con `PUT /reportes/{id}`. La ap
 
 | `estado` | Barra | Qué ve el vecino |
 |---|---|---|
-| `RECIBIDO` | ▰▱▱▱ | Llegó a la municipalidad, nadie lo revisó |
+| `RECIBIDO` | ▰▱▱▱ | Llegó al equipo de revisión, nadie lo revisó |
 | `EN_REVISION` | ▰▰▱▱ | Lo están evaluando |
 | `ASIGNADO` | ▰▰▰▱ | Lo tiene el equipo que lo va a arreglar |
 | `RESUELTO` | ▰▰▰▰ | Arreglado; si hay `fotoArregloUrl`, fotos **antes / después** |

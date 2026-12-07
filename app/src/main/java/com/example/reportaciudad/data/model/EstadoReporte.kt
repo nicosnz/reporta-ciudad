@@ -35,7 +35,7 @@ enum class EstadoReporte(val nombre: String, val paso: Int) {
 
 enum class MotivoRechazo(val nombre: String, val explicacion: String) {
     DUPLICADO("Duplicado", "Ya había otro reporte del mismo problema, que se está atendiendo."),
-    NO_CORRESPONDE("No corresponde a la municipalidad", "Este problema lo atiende otra institución."),
+    NO_CORRESPONDE("Lo atiende otra institución", "Este tipo de problema no se atiende por aquí: le corresponde a otra institución."),
     NO_ENCONTRADO("No se encontró el problema", "Cuando fueron al lugar, no encontraron el problema."),
     OTRO("Otro motivo", "");
 
