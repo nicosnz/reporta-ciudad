@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de privacidad · ReportaCiudad</title>
+<style>
+  :root {
+    --verde: #138A48;
+    --verde-oscuro: #0E6B37;
+    --crema: #F5EAD8;
+    --fondo: #FBF7F0;
+    --texto: #1F2421;
+    --suave: #5A625D;
+    --borde: #E4DCCD;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--fondo);
+    color: var(--texto);
+    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  header {
+    background: var(--verde);
+    color: var(--crema);
+    padding: 40px 20px 32px;
+  }
+  header .contenido { display: flex; align-items: center; gap: 16px; }
+  header svg { flex: none; width: 56px; height: 56px; }
+  header h1 { margin: 0; font-size: 1.6rem; line-height: 1.2; }
+  header p { margin: 4px 0 0; opacity: .85; font-size: .95rem; }
+  .contenido { max-width: 720px; margin: 0 auto; }
+  main { padding: 24px 20px 48px; }
+  h2 {
+    margin: 36px 0 8px;
+    font-size: 1.2rem;
+    color: var(--verde-oscuro);
+  }
+  p, li { color: var(--texto); }
+  ul { padding-left: 1.2em; }
+  li { margin: 6px 0; }
+  .aviso {
+    background: var(--crema);
+    border-left: 4px solid var(--verde);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin: 20px 0;
+  }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: .95rem; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 8px; border-bottom: 1px solid var(--borde); }
+  th { color: var(--suave); font-weight: 600; }
+  a { color: var(--verde-oscuro); }
+  footer { color: var(--suave); font-size: .9rem; border-top: 1px solid var(--borde); padding-top: 16px; margin-top: 40px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="contenido">
+    <svg viewBox="0 0 108 108" aria-hidden="true">
+      <circle cx="54" cy="54" r="54" fill="#F5EAD8"/>
+      <path fill="#138A48" fill-rule="evenodd" d="M54,76L40.87,57.14A16,16 0,1 1,67.13 57.14ZM47.5,48a6.5,6.5 0,1 0,13 0a6.5,6.5 0,1 0,-13 0Z"/>
+    </svg>
+    <div>
+      <h1>Política de privacidad</h1>
+      <p>ReportaCiudad · Vigente desde el 7 de diciembre de 2026</p>
+    </div>
+  </div>
+</header>
+
+<main class="contenido">
+
+  <p>ReportaCiudad es una app para reportar problemas de la ciudad, como baches, basura, fugas de agua, alumbrado o emergencias, con una foto y su ubicación. Esta política explica qué datos usa la app, para qué, con quién se comparten y cómo puedes pedir que se borren.</p>
+
+  <div class="aviso">
+    <strong>App independiente.</strong> ReportaCiudad no está afiliada al Gobierno Autónomo Municipal de Santa Cruz de la Sierra ni a ninguna otra institución pública. Los reportes los revisa el equipo de la app.
+  </div>
+
+  <h2>Quién es responsable</h2>
+  <p>La app la desarrolla y mantiene Emanuel Oly, en Santa Cruz de la Sierra, Bolivia. Para cualquier consulta sobre tus datos escribe a <a href="mailto:olysancheznicolas@gmail.com">olysancheznicolas@gmail.com</a>.</p>
+
+  <h2>Qué datos usa la app</h2>
+  <table>
+    <thead>
+      <tr><th>Dato</th><th>Para qué</th><th>Dónde se guarda</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Cuenta</strong>: nombre de usuario, nombre, contraseña y rol (vecino o administrador)</td>
+        <td>Iniciar sesión y mostrar las pantallas que corresponden a tu rol</td>
+        <td>En el servicio de datos de la app. En tu teléfono solo quedan tu usuario, nombre y rol mientras la sesión esté abierta; la contraseña no se guarda en el teléfono</td>
+      </tr>
+      <tr>
+        <td><strong>Reporte</strong>: tipo de problema, fecha y hora, y el estado de revisión</td>
+        <td>Que el equipo de revisión pueda atenderlo y que tú veas cómo avanza</td>
+        <td>En tu teléfono y en el servicio de datos de la app</td>
+      </tr>
+      <tr>
+        <td><strong>Ubicación precisa</strong> del lugar del problema</td>
+        <td>Saber dónde está el problema. La app la toma solo mientras estás en la pantalla de ubicación de un reporte nuevo</td>
+        <td>Solo se guardan las coordenadas que confirmas, dentro del reporte. La app no guarda un historial de tus ubicaciones</td>
+      </tr>
+      <tr>
+        <td><strong>Fotos</strong> del problema (y, para administradores, la foto del arreglo)</td>
+        <td>Mostrar el problema y, después, que fue resuelto</td>
+        <td>En tu teléfono y en el servicio de imágenes de la app</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>Los reportes se envían <strong>sin tu nombre ni tu usuario</strong>: el equipo de revisión ve el tipo, la foto, la ubicación y la fecha, pero no quién lo hizo.</p>
+
+  <h2>Permisos del teléfono</h2>
+  <ul>
+    <li><strong>Cámara</strong>: para tomar la foto del problema. Solo se usa cuando abres la cámara dentro de la app.</li>
+    <li><strong>Ubicación</strong>: para ubicar el problema en el mapa. Solo se usa con la app abierta, en la pantalla de ubicación. Nunca en segundo plano.</li>
+    <li><strong>Fotos (solo administradores)</strong>: para elegir la foto del arreglo se usa el selector de fotos de Android, que solo le da a la app la imagen que eliges.</li>
+    <li><strong>Internet</strong>: para enviar los reportes y cargar el mapa.</li>
+  </ul>
+  <p>Puedes negar o quitar estos permisos en cualquier momento desde los ajustes del teléfono. Sin la cámara y la ubicación no podrás enviar reportes nuevos, pero sí iniciar sesión y ver los que ya hiciste.</p>
+
+  <h2>Qué no hacemos</h2>
+  <ul>
+    <li>No vendemos ni alquilamos tus datos.</li>
+    <li>No mostramos publicidad ni usamos identificadores de publicidad.</li>
+    <li>No usamos herramientas de analítica ni de seguimiento.</li>
+    <li>No accedemos a tus contactos, mensajes, archivos ni a otras fotos de tu teléfono.</li>
+  </ul>
+
+  <h2>Servicios externos</h2>
+  <p>Para funcionar, la app usa estos servicios de terceros, que reciben solo lo necesario:</p>
+  <ul>
+    <li><strong>MockAPI</strong> (<a href="https://mockapi.io/">mockapi.io</a>): guarda las cuentas y los reportes.</li>
+    <li><strong>Cloudinary</strong> (<a href="https://cloudinary.com/privacy">cloudinary.com</a>): guarda las fotos de los reportes. Cada foto tiene una dirección web propia; quien tenga esa dirección puede verla.</li>
+    <li><strong>OpenStreetMap</strong> (<a href="https://osmfoundation.org/wiki/Privacy_Policy">osmfoundation.org</a>): entrega las imágenes del mapa. Al cargarlas, sus servidores reciben tu dirección IP y la zona del mapa que estás viendo.</li>
+  </ul>
+  <p>Toda la comunicación con estos servicios va cifrada (HTTPS).</p>
+
+  <div class="aviso">
+    <strong>Versión de prueba.</strong> La app está en etapa de prueba y sus servicios de datos todavía no tienen las protecciones de un sistema en producción. Evita que tus fotos muestren rostros, placas de vehículos, documentos u otra información personal, y no uses en la app una contraseña que uses en otros lugares.
+  </div>
+
+  <h2>Cuánto tiempo se guardan</h2>
+  <ul>
+    <li><strong>Si cancelas un reporte</strong> que todavía no se envió, se borra del teléfono junto con su foto. Si ya se envió, queda marcado como cancelado y deja de atenderse; para borrarlo del todo, pídelo por correo.</li>
+    <li><strong>En tu teléfono</strong>: la sesión se borra al cerrar sesión. Los reportes y fotos guardados en el teléfono se borran al desinstalar la app o al borrar sus datos desde los ajustes.</li>
+    <li><strong>En los servicios de la app</strong>: los reportes y sus fotos se guardan mientras la app esté en funcionamiento, para mantener el historial de problemas atendidos, o hasta que pidas que se borren.</li>
+  </ul>
+
+  <h2>Tus derechos</h2>
+  <p>Puedes pedir en cualquier momento que te digamos qué datos tuyos tenemos, que los corrijamos o que borremos tu cuenta y tus reportes. Escribe a <a href="mailto:olysancheznicolas@gmail.com">olysancheznicolas@gmail.com</a> desde cualquier correo, indicando tu nombre de usuario. Responderemos en un plazo máximo de 30 días.</p>
+
+  <h2>Menores de edad</h2>
+  <p>La app no está dirigida a menores de 13 años y no recopilamos a sabiendas datos de ellos. Si crees que un menor nos dio sus datos, escríbenos y los borraremos.</p>
+
+  <h2>Cambios a esta política</h2>
+  <p>Si cambiamos esta política, publicaremos la nueva versión en esta misma página con su fecha. Si el cambio es importante, también lo avisaremos dentro de la app.</p>
+
+  <footer>
+    ReportaCiudad · Santa Cruz de la Sierra, Bolivia · <a href="mailto:olysancheznicolas@gmail.com">olysancheznicolas@gmail.com</a>
+  </footer>
+</main>
+</body>
+</html>
