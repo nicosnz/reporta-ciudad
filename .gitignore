@@ -32,3 +32,6 @@ keystore.properties
 
 # APK y AAB firmados generados desde Android Studio
 app/release/
+
+# Caché del compilador de Kotlin
+.kotlin/
