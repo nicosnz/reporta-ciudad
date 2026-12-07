@@ -40,15 +40,15 @@ val EstadoReporte.color: Color
 
 val EstadoReporte.explicacion: String
     get() = when (this) {
-        EstadoReporte.RECIBIDO -> "Tu reporte llegó a la municipalidad. Todavía nadie lo revisó."
+        EstadoReporte.RECIBIDO -> "Tu reporte llegó al equipo de revisión. Todavía nadie lo revisó."
         EstadoReporte.EN_REVISION ->
-            "La municipalidad ya vio tu reporte y lo está evaluando. Todavía no se mandó a nadie a arreglarlo."
+            "El equipo de revisión ya vio tu reporte y lo está evaluando. Todavía no se mandó a nadie a arreglarlo."
         EstadoReporte.ASIGNADO ->
             "Tu reporte ya está en manos del equipo que lo va a arreglar, como la cuadrilla de bacheo. " +
                 "Todavía no está terminado."
         EstadoReporte.RESUELTO -> "¡Listo! El problema ya se arregló. Abajo puedes ver cómo quedó. Gracias por avisar."
-        EstadoReporte.RECHAZADO -> "La municipalidad no va a atender este reporte."
-        EstadoReporte.CANCELADO -> "Cancelaste este reporte antes de que lo revisaran. La municipalidad no lo va a atender."
+        EstadoReporte.RECHAZADO -> "El equipo de revisión no va a atender este reporte."
+        EstadoReporte.CANCELADO -> "Cancelaste este reporte antes de que lo revisaran. Ya no se va a atender."
     }
 
 @Composable

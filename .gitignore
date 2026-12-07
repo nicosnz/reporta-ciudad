@@ -24,3 +24,14 @@ captures/
 
 # Maquetas HTML/SVG para importar a Figma (referencia local, no se versionan)
 docs/figma/
+
+# Firma de release (nunca se versionan)
+keystore.properties
+*.jks
+*.keystore
+
+# APK y AAB firmados generados desde Android Studio
+app/release/
+
+# Caché del compilador de Kotlin
+.kotlin/

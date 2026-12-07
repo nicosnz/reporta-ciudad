@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.example.reportaciudad.ui.screens.componentes.iconoDeLinea
+import com.example.reportaciudad.ui.theme.Neutro700
 
 @Composable
 fun BienvenidaScreen(
@@ -59,10 +60,10 @@ fun BienvenidaScreen(
         Spacer(Modifier.height(40.dp))
 
         Image(
-            painter = painterResource(R.drawable.logo_santa_cruz),
-            contentDescription = "Escudo Santa Cruz de la Sierra",
+            painter = painterResource(R.drawable.logo_reportaciudad),
+            contentDescription = null,
             contentScale = ContentScale.Fit,
-            modifier = Modifier.size(200.dp)
+            modifier = Modifier.size(160.dp)
         )
 
         Spacer(Modifier.height(64.dp))
@@ -100,6 +101,15 @@ fun BienvenidaScreen(
                 modifier = Modifier.size(22.dp)
             )
         }
+
+        Spacer(Modifier.height(32.dp))
+
+        Text(
+            text = "App independiente. No está afiliada al Gobierno Autónomo Municipal de Santa Cruz de la Sierra.",
+            style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 16.sp),
+            color = Neutro700,
+            textAlign = TextAlign.Center
+        )
     }
 }
 

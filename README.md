@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="app/src/main/res/drawable/logo_santa_cruz.png" width="120" alt="Escudo de Santa Cruz de la Sierra">
+  <img src="docs/play/icono-512.png" width="120" alt="Logo de ReportaCiudad">
 </p>
 
 <h1 align="center">ReportaCiudad</h1>
@@ -70,7 +70,7 @@
 
 | | Pantalla | Qué hace |
 |:---:|---|---|
-| 🏛️ | **Bienvenida** | Presenta la app con el escudo de Santa Cruz y el lema. |
+| 🏛️ | **Bienvenida** | Presenta la app con su logo y el lema, y aclara que es una app independiente. |
 | 🔑 | **Login** | Usuario y contraseña. Según el rol lleva a **Mis reportes** (vecino) o al **panel del administrador**. La sesión queda guardada. |
 | 📋 | **Mis reportes** | Lista de reportes con categoría y antigüedad ("recién", "hace 3 h", "hace 17 días"), con un color por familia: 🟢 urbano, 🟠 ambiental. |
 | 🔍 | **Detalle** | Categoría, título, fecha y hora de envío, **estado** del reporte (con el motivo si se rechazó), foto (o **antes / después** si se resolvió) y un **minimapa** del lugar. Mientras está en *Recibido*, el vecino puede **cancelarlo**; si todavía no se envió, puede **eliminarlo**. |
@@ -196,7 +196,7 @@ El administrador cambia `estado` desde su panel, con `PUT /reportes/{id}`. La ap
 
 | `estado` | Barra | Qué ve el vecino |
 |---|---|---|
-| `RECIBIDO` | ▰▱▱▱ | Llegó a la municipalidad, nadie lo revisó |
+| `RECIBIDO` | ▰▱▱▱ | Llegó al equipo de revisión, nadie lo revisó |
 | `EN_REVISION` | ▰▰▱▱ | Lo están evaluando |
 | `ASIGNADO` | ▰▰▰▱ | Lo tiene el equipo que lo va a arreglar |
 | `RESUELTO` | ▰▰▰▰ | Arreglado; si hay `fotoArregloUrl`, fotos **antes / después** |
@@ -352,6 +352,18 @@ Desde la terminal:
 
 La URL del servidor está en `app/build.gradle.kts` (`API_BASE_URL`).
 
+### Versión firmada para Play Store
+
+1. Crea la clave de subida **fuera del repositorio**: en Android Studio, *Build → Generate Signed App Bundle or APK → Android App Bundle → Create new…*. Guarda el `.jks` y sus contraseñas también en un lugar seguro: sin ellos no se pueden publicar actualizaciones.
+2. Copia `keystore.properties.ejemplo` como `keystore.properties` en la raíz del proyecto y completa la ruta, el alias y las contraseñas. Git lo ignora.
+3. Genera el bundle firmado:
+
+```bash
+./gradlew bundleRelease    # genera app/build/outputs/bundle/release/app-release.aab
+```
+
+Sin `keystore.properties`, la versión de release se genera sin firmar y la de debug funciona igual. El ícono de 512 × 512 para la ficha de Play está en `docs/play/icono-512.png`.
+
 ### Probar la cámara y el GPS en el emulador
 
 - **Cámara**: en el *Device Manager*, configura la cámara trasera como **VirtualScene** o **Webcam**.
@@ -429,4 +441,3 @@ Hecho en Santa Cruz de la Sierra por **Emanuel Oly** y **linuxenthusiastic**.
 
 - Mapas: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.
 - Tipografía: [Manrope](https://fonts.google.com/specimen/Manrope), bajo licencia SIL Open Font License.
-- Escudo de Santa Cruz de la Sierra: símbolo oficial del municipio.

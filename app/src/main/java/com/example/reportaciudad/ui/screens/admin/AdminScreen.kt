@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Badge
@@ -30,6 +31,11 @@ import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -49,13 +55,18 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.example.reportaciudad.data.model.Bandeja
-import com.example.reportaciudad.data.model.Familia
+import com.example.reportaciudad.data.model.FiltroReportes
 import com.example.reportaciudad.data.model.ReporteServidor
 import com.example.reportaciudad.ui.screens.componentes.BarraEstado
+import com.example.reportaciudad.ui.screens.componentes.BotonFiltro
 import com.example.reportaciudad.ui.screens.componentes.BotonSalir
+import com.example.reportaciudad.ui.screens.componentes.CargarMasAlFinal
+import com.example.reportaciudad.ui.screens.componentes.ChipsFiltro
+import com.example.reportaciudad.ui.screens.componentes.HojaFiltro
 import com.example.reportaciudad.ui.screens.componentes.IconoChevron
+import com.example.reportaciudad.ui.screens.componentes.PieDePaginacion
+import com.example.reportaciudad.ui.screens.componentes.colores
 import com.example.reportaciudad.ui.screens.componentes.iconoDeLinea
-import com.example.reportaciudad.ui.theme.AmbientalOscuro
 import com.example.reportaciudad.ui.theme.Emergencia
 import com.example.reportaciudad.ui.theme.Neutro200
 import com.example.reportaciudad.ui.theme.Neutro300
@@ -64,16 +75,29 @@ import com.example.reportaciudad.ui.theme.Superficie
 import com.example.reportaciudad.ui.theme.Urbano
 import com.example.reportaciudad.ui.theme.UrbanoOscuro
 import com.example.reportaciudad.viewmodel.AdminPanelUiState
+import kotlinx.coroutines.launch
 
 @Composable
 fun AdminScreen(
     estado: AdminPanelUiState,
     onElegirBandeja: (Bandeja) -> Unit = {},
+    onFiltrar: (FiltroReportes) -> Unit = {},
+    onCargarMas: () -> Unit = {},
     onAbrirReporte: (String) -> Unit = {},
     onReintentar: () -> Unit = {},
     onCerrarSesion: () -> Unit = {}
 ) {
     val sinDatos = estado.reportes.isEmpty()
+    val lista = rememberLazyListState()
+    val alcance = rememberCoroutineScope()
+    var mostrarFiltro by rememberSaveable { mutableStateOf(false) }
+    val volverArriba: () -> Unit = { alcance.launch { lista.scrollToItem(0) } }
+    val filtrar: (FiltroReportes) -> Unit = { filtro ->
+        onFiltrar(filtro)
+        volverArriba()
+    }
+
+    CargarMasAlFinal(lista = lista, hayMas = estado.hayMas, onCargarMas = onCargarMas)
 
     Column(
         modifier = Modifier
@@ -81,6 +105,7 @@ fun AdminScreen(
             .background(MaterialTheme.colorScheme.background)
     ) {
         LazyColumn(
+            state = lista,
             modifier = Modifier
                 .weight(1f)
                 .statusBarsPadding(),
@@ -88,7 +113,14 @@ fun AdminScreen(
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             item {
-                Encabezado(estado = estado, onCerrarSesion = onCerrarSesion)
+                Encabezado(
+                    estado = estado,
+                    onAbrirFiltro = { mostrarFiltro = true },
+                    onCerrarSesion = onCerrarSesion
+                )
+            }
+            if (estado.filtro.activo) {
+                item { ChipsFiltro(filtro = estado.filtro, onCambiar = filtrar) }
             }
             when {
                 sinDatos && estado.cargando -> item { Cargando() }
@@ -96,10 +128,13 @@ fun AdminScreen(
                 else -> {
                     if (estado.error) item { AvisoError(onReintentar = onReintentar, compacto = true) }
                     if (estado.visibles.isEmpty()) {
-                        item { SinReportes(estado.bandeja) }
+                        item { SinReportes(estado.bandeja, filtrado = estado.filtro.activo) }
                     } else {
                         items(estado.visibles, key = { it.remoteId }) { reporte ->
                             FilaReporte(reporte, onClick = { onAbrirReporte(reporte.remoteId) })
+                        }
+                        if (estado.hayMas) {
+                            item { PieDePaginacion(mostrados = estado.visibles.size, total = estado.filtrados.size) }
                         }
                     }
                 }
@@ -109,13 +144,30 @@ fun AdminScreen(
         BarraBandejas(
             actual = estado.bandeja,
             pendientes = estado.cantidad(Bandeja.PENDIENTES),
-            onElegir = onElegirBandeja
+            onElegir = { bandeja ->
+                onElegirBandeja(bandeja)
+                volverArriba()
+            }
+        )
+    }
+
+    if (mostrarFiltro) {
+        HojaFiltro(
+            filtroAplicado = estado.filtro,
+            conEstados = false,
+            coincidencias = estado::coincidencias,
+            onAplicar = filtrar,
+            onCerrar = { mostrarFiltro = false }
         )
     }
 }
 
 @Composable
-private fun Encabezado(estado: AdminPanelUiState, onCerrarSesion: () -> Unit) {
+private fun Encabezado(
+    estado: AdminPanelUiState,
+    onAbrirFiltro: () -> Unit,
+    onCerrarSesion: () -> Unit
+) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -133,13 +185,22 @@ private fun Encabezado(estado: AdminPanelUiState, onCerrarSesion: () -> Unit) {
                 color = MaterialTheme.colorScheme.onBackground
             )
             Text(
-                text = if (estado.reportes.isEmpty()) "Reportes de los vecinos"
-                else subtitulo(estado.bandeja, estado.cantidad(estado.bandeja)),
+                text = when {
+                    estado.reportes.isEmpty() -> "Reportes de los vecinos"
+                    estado.filtro.activo -> "Solo los tipos elegidos"
+                    else -> subtitulo(estado.bandeja, estado.cantidad(estado.bandeja))
+                },
                 style = MaterialTheme.typography.bodyMedium.copy(fontSize = 13.sp, lineHeight = 18.sp),
                 color = Neutro700
             )
         }
-        BotonSalir(onClick = onCerrarSesion)
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            BotonFiltro(cantidad = estado.filtro.cantidad, onClick = onAbrirFiltro)
+            BotonSalir(onClick = onCerrarSesion)
+        }
     }
 }
 
@@ -168,11 +229,7 @@ private fun FilaReporte(reporte: ReporteServidor, onClick: () -> Unit) {
         ) {
             Miniatura(
                 fotoUrl = reporte.fotoUrl,
-                colorAro = when (reporte.familia) {
-                    Familia.URBANO -> UrbanoOscuro
-                    Familia.AMBIENTAL -> AmbientalOscuro
-                    Familia.EMERGENCIA -> Emergencia
-                }
+                colorAro = reporte.familia.colores.lleno
             )
             Column(
                 modifier = Modifier.weight(1f),
@@ -247,9 +304,13 @@ private fun Cargando() {
 }
 
 @Composable
-private fun SinReportes(bandeja: Bandeja) {
+private fun SinReportes(bandeja: Bandeja, filtrado: Boolean) {
     Text(
-        text = when (bandeja) {
+        text = if (filtrado) when (bandeja) {
+            Bandeja.PENDIENTES -> "Ningún reporte pendiente coincide con los filtros."
+            Bandeja.EN_CURSO -> "Ningún reporte en curso coincide con los filtros."
+            Bandeja.CERRADOS -> "Ningún reporte cerrado coincide con los filtros."
+        } else when (bandeja) {
             Bandeja.PENDIENTES -> "No hay reportes pendientes."
             Bandeja.EN_CURSO -> "No hay reportes en curso."
             Bandeja.CERRADOS -> "Todavía no hay reportes cerrados."

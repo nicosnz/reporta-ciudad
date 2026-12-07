@@ -58,7 +58,6 @@ import com.example.reportaciudad.ui.theme.EmergenciaClaro
 import com.example.reportaciudad.ui.theme.Neutro700
 import com.example.reportaciudad.ui.theme.Superficie
 import com.example.reportaciudad.ui.theme.Urbano
-import com.example.reportaciudad.ui.theme.UrbanoClaro
 import com.example.reportaciudad.ui.theme.UrbanoDeshabilitado
 import com.example.reportaciudad.ui.theme.UrbanoEtiqueta
 import com.example.reportaciudad.ui.theme.UrbanoEtiquetaTexto
@@ -106,20 +105,14 @@ fun LoginScreen(
                 .verticalScroll(rememberScrollState())
                 .padding(top = 40.dp)
         ) {
-            Box(
+            Image(
+                painter = painterResource(R.drawable.logo_reportaciudad),
+                contentDescription = null,
+                contentScale = ContentScale.Fit,
                 modifier = Modifier
                     .align(Alignment.CenterHorizontally)
                     .size(112.dp)
-                    .background(UrbanoClaro, CircleShape),
-                contentAlignment = Alignment.Center
-            ) {
-                Image(
-                    painter = painterResource(R.drawable.logo_santa_cruz),
-                    contentDescription = "Escudo de Santa Cruz de la Sierra",
-                    contentScale = ContentScale.Fit,
-                    modifier = Modifier.size(width = 62.dp, height = 80.dp)
-                )
-            }
+            )
 
             Text(
                 text = "Iniciar sesión",

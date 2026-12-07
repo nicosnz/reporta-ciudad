@@ -13,22 +13,14 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import com.example.reportaciudad.data.model.Familia
 import com.example.reportaciudad.data.model.TipoProblema
+import com.example.reportaciudad.ui.screens.componentes.colores
 import com.example.reportaciudad.ui.screens.componentes.iconoDeLinea
-import com.example.reportaciudad.ui.theme.EmergenciaClaro
-import com.example.reportaciudad.ui.theme.Emergencia
-import com.example.reportaciudad.ui.theme.AmbientalEtiqueta
-import com.example.reportaciudad.ui.theme.AmbientalEtiquetaTexto
-import com.example.reportaciudad.ui.theme.AmbientalOscuro
 import com.example.reportaciudad.ui.theme.ReportaCiudadTheme
 import com.example.reportaciudad.ui.theme.UrbanoDeshabilitado
-import com.example.reportaciudad.ui.theme.UrbanoEtiqueta
-import com.example.reportaciudad.ui.theme.UrbanoEtiquetaTexto
 import com.example.reportaciudad.ui.theme.UrbanoOscuro
 import com.example.reportaciudad.ui.screens.reportar.componentes.BotonSeleccionar
 import com.example.reportaciudad.ui.screens.reportar.componentes.PasoReporte
@@ -88,13 +80,6 @@ fun SeleccionProblemaScreen(
         )
     }
 }
-
-private val Familia.colores: Triple<Color, Color, Color>
-    get() = when (this) {
-        Familia.URBANO -> Triple(UrbanoOscuro, UrbanoEtiqueta, UrbanoEtiquetaTexto)
-        Familia.AMBIENTAL -> Triple(AmbientalOscuro, AmbientalEtiqueta, AmbientalEtiquetaTexto)
-        Familia.EMERGENCIA -> Triple(Emergencia, EmergenciaClaro, Emergencia)
-    }
 
 internal val TipoProblema.icono: ImageVector
     get() = when (this) {

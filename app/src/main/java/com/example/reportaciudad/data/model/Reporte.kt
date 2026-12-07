@@ -33,6 +33,8 @@ data class Reporte(
 
     val categoria: String get() = emergencia?.nombre ?: problema?.nombre.orEmpty()
 
+    val tipo: TipoReporte? get() = TipoReporte.de(emergencia, problema)
+
     val titulo: String
         get() = if (emergencia != null) "Emergencia de ${categoria.lowercase()}"
         else "Reporte de ${categoria.lowercase()}"
