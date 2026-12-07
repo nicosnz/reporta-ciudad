@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="app/src/main/res/drawable/logo_santa_cruz.png" width="120" alt="Escudo de Santa Cruz de la Sierra">
+  <img src="docs/play/icono-512.png" width="120" alt="Logo de ReportaCiudad">
 </p>
 
 <h1 align="center">ReportaCiudad</h1>
@@ -70,7 +70,7 @@
 
 | | Pantalla | Qué hace |
 |:---:|---|---|
-| 🏛️ | **Bienvenida** | Presenta la app con el escudo de Santa Cruz y el lema. |
+| 🏛️ | **Bienvenida** | Presenta la app con su logo y el lema. |
 | 🔑 | **Login** | Usuario y contraseña. Según el rol lleva a **Mis reportes** (vecino) o al **panel del administrador**. La sesión queda guardada. |
 | 📋 | **Mis reportes** | Lista de reportes con categoría y antigüedad ("recién", "hace 3 h", "hace 17 días"), con un color por familia: 🟢 urbano, 🟠 ambiental. |
 | 🔍 | **Detalle** | Categoría, título, fecha y hora de envío, **estado** del reporte (con el motivo si se rechazó), foto (o **antes / después** si se resolvió) y un **minimapa** del lugar. Mientras está en *Recibido*, el vecino puede **cancelarlo**; si todavía no se envió, puede **eliminarlo**. |
@@ -429,4 +429,3 @@ Hecho en Santa Cruz de la Sierra por **Emanuel Oly** y **linuxenthusiastic**.
 
 - Mapas: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.
 - Tipografía: [Manrope](https://fonts.google.com/specimen/Manrope), bajo licencia SIL Open Font License.
-- Escudo de Santa Cruz de la Sierra: símbolo oficial del municipio.

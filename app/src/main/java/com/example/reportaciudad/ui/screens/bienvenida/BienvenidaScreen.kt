@@ -59,10 +59,10 @@ fun BienvenidaScreen(
         Spacer(Modifier.height(40.dp))
 
         Image(
-            painter = painterResource(R.drawable.logo_santa_cruz),
-            contentDescription = "Escudo Santa Cruz de la Sierra",
+            painter = painterResource(R.drawable.logo_reportaciudad),
+            contentDescription = null,
             contentScale = ContentScale.Fit,
-            modifier = Modifier.size(200.dp)
+            modifier = Modifier.size(160.dp)
         )
 
         Spacer(Modifier.height(64.dp))
