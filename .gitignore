@@ -24,3 +24,8 @@ captures/
 
 # Maquetas HTML/SVG para importar a Figma (referencia local, no se versionan)
 docs/figma/
+
+# Firma de release (nunca se versionan)
+keystore.properties
+*.jks
+*.keystore
