@@ -91,6 +91,8 @@ fun ReportaCiudadNavHost() {
             AdminScreen(
                 estado = estado,
                 onElegirBandeja = vm::elegirBandeja,
+                onFiltrar = vm::filtrar,
+                onCargarMas = vm::cargarMas,
                 onAbrirReporte = { remoteId -> navController.navigate(Ruta.adminDetalle(remoteId)) },
                 onReintentar = vm::cargar,
                 onCerrarSesion = cerrarSesion
